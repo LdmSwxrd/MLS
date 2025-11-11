@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* GIF background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('background.gif') center center / cover no-repeat;
+    z-index: -1;
+    filter: brightness(0.7);
+}
+
+/* Reset and basic styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+header, .section, footer {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+header { animation-delay: 0.2s; }
+#about { animation-delay: 0.4s; }
+#projects { animation-delay: 0.6s; }
+#contact { animation-delay: 0.8s; }
+footer { animation-delay: 1s; }
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    background: rgba(34,34,34,0.6);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 2px solid #fff;
+}
+nav {
+    background: rgba(51,51,51,0.7);
+    padding: 10px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+nav a:hover { color: #00ffff; }
+
+.section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border: 1px solid #ccc;
+}
+.projects {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.card {
+    background: rgba(250,250,250,0.9);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background: rgba(34,34,34,0.6);
+    color: white;
+    border-top: 2px solid #fff;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Lightbox Overlay */
+#lightboxOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+#lightboxOverlay img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from {opacity:0; transform: scale(0.95);}
+    to {opacity:1; transform: scale(1);}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Momodou Lamin Saine</h1>
+    <p>Developer • Designer • Creator</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="section" id="about">
+    <h2>About Me</h2>
+    <p>Hi, I'm a developer passionate about building clean, modern, and functional websites. I enjoy learning new technologies, experimenting with UI/UX, and turning ideas into real working projects. I focus on simple design, fast performance, and making every project better than the last. (and no this is not AI)</p>
+</div>
+
+<div class="section" id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="card"><h3>First Project</h3><img src="website.jpg" alt="Project 1"></div>
+        <div class="card"><h3>Mega Collab with 5 people</h3><img src="customUI.jpg" alt="Project 2"></div>
+        <div class="card"><h3>Latest Project</h3><img src="Project3.jpg" alt="Project 3"></div>
+        <div class="card"><h3>About Me</h3><p>I sometimes make games, but I get bored after like 3 months.</p></div>
+        <div class="card"><h3>Another thing..</h3><p>In my free time I like to experiment with APIs and animations.</p></div>
+    </div>
+</div>
+
+<div class="section" id="contact">
+    <h2>Contact</h2>
+    <p>Email: momodousaine900@gmail.com</p>
+    <p>Phone: +220 2574949</p>
+</div>
+
+<footer>
+    <p>© 2025 MLS | Momodou Lamin Saine. All rights reserved.</p>
+</footer>
+
+<div id="lightboxOverlay">
+    <img src="" alt="Expanded Image">
+</div>
+
+<script>
+// Lightbox functionality
+const overlay = document.getElementById('lightboxOverlay');
+const overlayImg = overlay.querySelector('img');
+const cards = document.querySelectorAll('.card img');
+cards.forEach(img => img.addEventListener('click', () => {
+    overlayImg.src = img.src;
+    overlay.style.display = 'flex';
+}));
+overlay.addEventListener('click', e => { if (e.target !== overlayImg) overlay.style.display = 'none'; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') overlay.style.display = 'none'; });
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
